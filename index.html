@@ -5675,7 +5675,7 @@
 
 
         // ==================== 4.6 GIẢ LẬP BẢO VỆ NHÀ MÁY V1-2 (ĐZ 171 | MBA | C11 | C31 | XT 371 | XT 373) ====================
-        const RELAY_SETTINGS_STORAGE_KEY = "tttv_relay_all_settings_v3";
+        const RELAY_SETTINGS_STORAGE_KEY = "tttv_relay_all_settings_v4_pl1";
         const DEFAULT_RELAY_SETTINGS = {
             // 1. Đường dây 171 (7SL82 / 7SJ82)
             idiff_87l: 0.40, delay_87l: 0.00,
@@ -5691,29 +5691,41 @@
             u_ov2_59: 168.5, t_ov2_59: 0.10,
             deadtime_79: 1.50,
 
-            // 2. MBA T1 / T2 (7UT86 / 7SJ82 / REF615 - CV 3992)
-            idiff_87t: 0.30, idiff_fast_87t: 10.0,
-            ref_thresh: 0.30, ref_mode_trip: false,
+            // 2. MBA T1 (7UT86 / 7SJ82 / REF615 — Phụ lục 1)
+            idiff_87t: 0.30, idiff_87t_delay: 0.00,
+            ref_thresh: 0.30, ref_delay: 0.00, ref_mode_trip: true,
             t1_hv_51_1: 8.60, t1_hv_51_1_delay: 0.10,
-            t1_hv_51_2: 1.20, t1_hv_51_2_delay: 3.40,
+            t1_hv_51_2_ut: 1.20, t1_hv_51_2_ut_delay: 4.00,
+            t1_hv_51_2: 1.20, t1_hv_51_2_delay: 3.50,
+            t1_hv_51n_1: 2.40, t1_hv_51n_1_delay: 3.50,
+            t1_hv_67_inv: 1.15, t1_hv_67_td: 0.15,
+            t1_hv_67_def: 2.30, t1_hv_67_def_delay: 0.80,
+            t1_hv_67n_inv: 0.20, t1_hv_67n_td: 0.10,
+            t1_hv_67n_def: 1.00, t1_hv_67n_def_delay: 0.50,
             t1_hv_49_warn: 0.87, t1_hv_49_delay: 5.00,
+            t1_hv_59_1: 66.82, t1_hv_59_1_delay: 2.00,
             t1_hv_59_2: 131.50, t1_hv_59_2_delay: 3.00,
+            t1_hv_27_1: 54.66, t1_hv_27_1_delay: 2.00,
+            // REF615 Lộ tổng 331 (35kV)
             t1_lv_35_51_1: 1.00, t1_lv_35_51_1_delay: 0.50,
             t1_lv_35_51_2_in: 0.80, t1_lv_35_51_2_td: 0.10,
+            t1_lv_35_59_1: 1.10, t1_lv_35_59_1_delay: 2.00,
             t1_lv_35_59_2: 1.25, t1_lv_35_59_2_delay: 2.00,
+            t1_lv_35_27_1: 0.90, t1_lv_35_27_1_delay: 2.00,
 
-            // 3. Thanh cái C11 (110kV Busbar C11)
+            // 3. Thanh cái C11 (7SS85 — 87B / 50BF)
+            c11_87b_trip_50bf: true,
             c11_27_1: 0.85, c11_27_1_delay: 2.00,
             c11_27_2: 0.70, c11_27_2_delay: 1.00,
             c11_59_1: 1.10, c11_59_1_delay: 2.00,
             c11_59_2: 1.20, c11_59_2_delay: 1.00,
 
-            // 4. Thanh cái C31 (35kV REU615 - Mục 2 CV 3992)
+            // 4. Thanh cái C31 (35kV REU615 — Phụ lục 1)
             c31_59_1: 1.10, c31_59_1_delay: 2.00,
             c31_59n_rov: 0.10, c31_59n_delay: 5.00,
             c31_27_1: 0.90, c31_27_1_delay: 2.00,
 
-            // 5. Xuất tuyến 371 (REF615 - Mục 4 CV 3992)
+            // 5. Xuất tuyến 371 (REF615 — Phụ lục 1, TI 500/1A, TI xuyến 30/1A)
             f371_50_1: 2.00, f371_50_1_delay: 0.30,
             f371_51_2_in: 1.20, f371_51_2_td: 0.10,
             f371_67ns_in: 0.10, f371_67ns_delay: 1.00,
@@ -5722,10 +5734,11 @@
             f371_27_1: 0.90, f371_27_1_delay: 2.00,
             f371_27_2: 0.70, f371_27_2_delay: 5.00,
             f371_27_3: 0.50, f371_27_3_delay: 3.00,
-            f371_81_f_hi: 52.0, f371_81_f_hi_delay: 0.20,
-            f371_81_f_lo: 46.0, f371_81_f_lo_delay: 0.20,
+            f371_81_f_lo: 46.0, f371_81_f_lo_delay: 0.20,     // 0.92 Fn
+            f371_81_f_hi1: 51.5, f371_81_f_hi1_delay: 10.00,  // 1.03 Fn
+            f371_81_f_hi: 52.0, f371_81_f_hi_delay: 0.20,     // 1.04 Fn
 
-            // 6. Xuất tuyến 373 (REF615 - Mục 3 CV 3992)
+            // 6. Xuất tuyến 373 (REF615 — Phụ lục 1, TI 500/1A, TI xuyến 30/1A)
             f373_50_1: 2.00, f373_50_1_delay: 0.30,
             f373_51_2_in: 1.20, f373_51_2_td: 0.10,
             f373_67ns_in: 0.10, f373_67ns_delay: 1.00,
@@ -5734,20 +5747,21 @@
             f373_27_1: 0.90, f373_27_1_delay: 2.00,
             f373_27_2: 0.70, f373_27_2_delay: 5.00,
             f373_27_3: 0.50, f373_27_3_delay: 3.00,
-            f373_81_f_hi: 52.0, f373_81_f_hi_delay: 0.50,
-            f373_81_f_lo: 46.0, f373_81_f_lo_delay: 0.20
+            f373_81_f_lo: 46.0, f373_81_f_lo_delay: 0.20,     // 0.92 Fn
+            f373_81_f_hi1: 51.5, f373_81_f_hi1_delay: 10.00,  // 1.03 Fn
+            f373_81_f_hi: 52.0, f373_81_f_hi_delay: 0.20      // 1.04 Fn
         };
 
         let relayCfg = { ...DEFAULT_RELAY_SETTINGS };
         let currentSimTarget = 'line171';
 
         const TARGET_META = {
-            line171: { badge: "ĐZ 171 (7SL82 / 7SJ82) | CT 400/1A | VT 115/0.11kV", sub: "Ngăn lộ 110kV đi NMĐG Hàn Quốc Trà Vinh" },
-            t1_t2:   { badge: "MBA T1/T2 (115/35kV) | CT 110kV 400/1A | CT 35kV 1200/1600/1A", sub: "Máy biến áp chính 63 MVA — 7UT86 / 7SJ82 / REF615" },
-            c11:     { badge: "Thanh cái C11 (110kV) | Un = 115 kV | Fn = 50 Hz", sub: "Hệ thống thanh cái 110kV kết nối ĐZ 171 & MBA T1" },
-            c31:     { badge: "Thanh cái C31 (35kV — REU615) | Un = 35 kV", sub: "Hệ thống thanh cái 35kV cấp nguồn TD31 & các xuất tuyến" },
-            f371:    { badge: "Xuất tuyến 371 (REF615) | CT 500/1A | 67Ns 50/1A | Un = 35kV", sub: "Cụm tua-bin WT01, WT03, WT05 — Máy cắt MC 371" },
-            f373:    { badge: "Xuất tuyến 373 (REF615) | CT 500/1A | 67Ns 50/1A | Un = 35kV", sub: "Cụm tua-bin WT07, WT09, WT11 — Máy cắt MC 373" }
+            line171: { badge: "ĐZ 171 (7SL82 / 7SJ82) | TI 171 | TU 171 (110kV)", sub: "Mạch số 03: Ngăn đường dây 171 đi NMĐG Hàn Quốc Trà Vinh" },
+            t1_t2:   { badge: "MBA T1 (115/35kV) | 7UT86 / 7SJ82 / REF615 (Lộ 331)", sub: "Mạch số 01 & 04: MBA chính T1 & Ngăn lộ tổng 331 (Phụ lục 1)" },
+            c11:     { badge: "Thanh cái C11 (7SS85 — 87B / 50BF) | TI131, TI171", sub: "Mạch số 02: Bảo vệ thanh cái 110kV C11 — Cắt MC 131, 171 (+50BF MC 331)" },
+            c31:     { badge: "Thanh cái C31 (35kV — REU615) | TU C31: 35/0.11kV", sub: "Mạch số 05: Giám sát & cảnh báo điện áp / chạm đất thanh cái C31" },
+            f371:    { badge: "Xuất tuyến 371 (REF615) | TI371: 500/1A | TI xuyến: 30/1A", sub: "Mạch số 06: Xuất tuyến 371 (WT01, WT03, WT05) — Cắt MC 371" },
+            f373:    { badge: "Xuất tuyến 373 (REF615) | TI373: 500/1A | TI xuyến: 30/1A", sub: "Mạch số 06: Xuất tuyến 373 (WT07, WT09, WT11) — Cắt MC 373" }
         };
 
         function loadLineRelaySettings() {
@@ -5837,45 +5851,52 @@
                 `;
             } else if (tKey === 't1_t2') {
                 presetsBar.innerHTML = `
-                    <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu:</span>
+                    <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu MBA T1:</span>
                     <button type="button" onclick="applyTargetPreset('t1_normal')" class="px-2.5 py-1 rounded bg-[#0c1b48] border border-emerald-500/50 text-[11px] text-emerald-300 font-bold">Bình thường</button>
                     <button type="button" onclick="applyTargetPreset('t1_87t')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">So lệch 87T</button>
-                    <button type="button" onclick="applyTargetPreset('t1_87ref')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-[#F2EA1E] hover:text-[#0C1B48] border border-[#F2EA1E]/60 text-[11px] text-[#F2EA1E] font-bold">Chạm đất 87REF</button>
-                    <button type="button" onclick="applyTargetPreset('t1_oc35')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Quá dòng 35kV</button>
-                    <button type="button" onclick="applyTargetPreset('t1_ov35')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Quá áp 35kV</button>
+                    <button type="button" onclick="applyTargetPreset('t1_87ref')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Chạm đất 87N-REF</button>
+                    <button type="button" onclick="applyTargetPreset('t1_67n')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Chạm đất 67N (110kV)</button>
+                    <button type="button" onclick="applyTargetPreset('t1_oc35')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Quá dòng 35kV (331)</button>
+                    <button type="button" onclick="applyTargetPreset('t1_ov35')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Quá áp 35kV (59-2)</button>
                 `;
                 slidersBox.innerHTML = `
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
-                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng 110kV qua MBA (A):</span><span id="lbl-t1-ihv" class="font-mono font-bold text-[#F2EA1E]">120 A</span></div>
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng pha 110kV MBA T1 (A):</span><span id="lbl-t1-ihv" class="font-mono font-bold text-[#F2EA1E]">120 A</span></div>
                         <input type="range" id="sim-t1-ihv" min="0" max="4000" step="20" value="120" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
-                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng so lệch 87T (I/IrObj):</span><span id="lbl-t1-idiff" class="font-mono font-bold text-[#F2EA1E]">0.05</span></div>
-                        <input type="range" id="sim-t1-idiff" min="0" max="12" step="0.05" value="0.05" oninput="runActiveFaultSim()" class="w-full accent-rose-500">
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng chạm đất 110kV 3I0 (A):</span><span id="lbl-t1-i0hv" class="font-mono font-bold text-[#F2EA1E]">0 A</span></div>
+                        <input type="range" id="sim-t1-i0hv" min="0" max="1200" step="10" value="0" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
-                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng 35kV hạ MBA (A):</span><span id="lbl-t1-ilv" class="font-mono font-bold text-[#F2EA1E]">300 A</span></div>
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng so lệch 87T (I/IrObj):</span><span id="lbl-t1-idiff" class="font-mono font-bold text-[#F2EA1E]">0.05</span></div>
+                        <input type="range" id="sim-t1-idiff" min="0" max="2.5" step="0.05" value="0.05" oninput="runActiveFaultSim()" class="w-full accent-rose-500">
+                    </div>
+                    <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng 35kV lộ tổng 331 (A):</span><span id="lbl-t1-ilv" class="font-mono font-bold text-[#F2EA1E]">300 A</span></div>
                         <input type="range" id="sim-t1-ilv" min="0" max="3000" step="20" value="300" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
-                        <div class="flex justify-between"><span class="text-[#62A7EA]">Điện áp 35kV (kV):</span><span id="lbl-t1-u35" class="font-mono font-bold text-[#F2EA1E]">34.8 kV</span></div>
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Điện áp 35kV lộ 331 (kV):</span><span id="lbl-t1-u35" class="font-mono font-bold text-[#F2EA1E]">34.8 kV</span></div>
                         <input type="range" id="sim-t1-u35" min="20" max="50" step="0.2" value="34.8" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                 `;
                 togglesBox.innerHTML = `
                     <label class="flex items-center space-x-2 bg-[#08122e] px-3 py-2 rounded-lg border border-[#62A7EA]/30 cursor-pointer">
                         <input type="checkbox" id="sim-t1-ref-fault" onchange="runActiveFaultSim()" class="w-4 h-4 accent-[#F2EA1E]">
-                        <span>Chạm đất <strong>64REF / 87REF</strong></span>
+                        <span>Chạm đất vùng MBA <strong>87N - REF</strong></span>
                     </label>
                     <label class="flex items-center space-x-2 bg-[#08122e] px-3 py-2 rounded-lg border border-[#62A7EA]/30 cursor-pointer">
-                        <input type="checkbox" id="sim-t1-energize" onchange="runActiveFaultSim()" class="w-4 h-4 accent-[#F2EA1E]">
-                        <span><strong>Đóng điện xung kích</strong></span>
+                        <input type="checkbox" id="sim-t1-dir-in" checked onchange="runActiveFaultSim()" class="w-4 h-4 accent-[#F2EA1E]">
+                        <span>Hướng sự cố <strong>vào MBA (67/67N)</strong></span>
                     </label>
                 `;
             } else if (tKey === 'c11') {
                 presetsBar.innerHTML = `
-                    <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu C11:</span>
+                    <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu C11 (7SS85):</span>
                     <button type="button" onclick="applyTargetPreset('c11_normal')" class="px-2.5 py-1 rounded bg-[#0c1b48] border border-emerald-500/50 text-[11px] text-emerald-300 font-bold">Bình thường (116.5kV)</button>
+                    <button type="button" onclick="applyTargetPreset('c11_87b')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">So lệch thanh cái 87B</button>
+                    <button type="button" onclick="applyTargetPreset('c11_50bf')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">87B + Hư hỏng MC (50BF)</button>
                     <button type="button" onclick="applyTargetPreset('c11_uv')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Sụt áp C11 (27)</button>
                     <button type="button" onclick="applyTargetPreset('c11_ov')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Quá áp C11 (59)</button>
                 `;
@@ -5885,14 +5906,23 @@
                         <input type="range" id="sim-c11-u" min="50" max="150" step="0.5" value="116.5" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                 `;
-                togglesBox.innerHTML = `<div class="text-[11px] text-slate-300">Giám sát điện áp thanh cái 110kV <strong>C11</strong> (Un = 115 kV).</div>`;
+                togglesBox.innerHTML = `
+                    <label class="flex items-center space-x-2 bg-[#08122e] px-3 py-2 rounded-lg border border-[#62A7EA]/30 cursor-pointer">
+                        <input type="checkbox" id="sim-c11-87b" onchange="runActiveFaultSim()" class="w-4 h-4 accent-[#F2EA1E]">
+                        <span>Tác động so lệch thanh cái <strong>7SS85 — 87B</strong></span>
+                    </label>
+                    <label class="flex items-center space-x-2 bg-[#08122e] px-3 py-2 rounded-lg border border-[#62A7EA]/30 cursor-pointer">
+                        <input type="checkbox" id="sim-c11-50bf" onchange="runActiveFaultSim()" class="w-4 h-4 accent-[#F2EA1E]">
+                        <span>Kích hoạt <strong>50BF</strong> (Liên động cắt <strong>MC 331</strong>)</span>
+                    </label>
+                `;
             } else if (tKey === 'c31') {
                 presetsBar.innerHTML = `
-                    <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu C31:</span>
+                    <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu C31 (REU615):</span>
                     <button type="button" onclick="applyTargetPreset('c31_normal')" class="px-2.5 py-1 rounded bg-[#0c1b48] border border-emerald-500/50 text-[11px] text-emerald-300 font-bold">Bình thường (34.8kV)</button>
-                    <button type="button" onclick="applyTargetPreset('c31_59_1')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Quá áp C31 (59-1)</button>
-                    <button type="button" onclick="applyTargetPreset('c31_27_1')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Thấp áp C31 (27-1)</button>
-                    <button type="button" onclick="applyTargetPreset('c31_gnd')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-[#F2EA1E] hover:text-[#0C1B48] border border-[#F2EA1E]/60 text-[11px] text-[#F2EA1E] font-bold">Chạm đất C31 (ROVPTOV)</button>
+                    <button type="button" onclick="applyTargetPreset('c31_59_1')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Quá áp C31 (PHPTOV1)</button>
+                    <button type="button" onclick="applyTargetPreset('c31_27_1')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Thấp áp C31 (PHPTUV1)</button>
+                    <button type="button" onclick="applyTargetPreset('c31_gnd')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-[#F2EA1E] hover:text-[#0C1B48] border border-[#F2EA1E]/60 text-[11px] text-[#F2EA1E] font-bold">Chạm đất C31 (ROVPTOV1)</button>
                 `;
                 slidersBox.innerHTML = `
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
@@ -5903,11 +5933,10 @@
                 togglesBox.innerHTML = `
                     <label class="flex items-center space-x-2 bg-[#08122e] px-3 py-2 rounded-lg border border-[#62A7EA]/30 cursor-pointer">
                         <input type="checkbox" id="sim-c31-gnd" onchange="runActiveFaultSim()" class="w-4 h-4 accent-[#F2EA1E]">
-                        <span>Chạm đất thanh cái <strong>C31 (ROVPTOV1)</strong></span>
+                        <span>Chạm đất thanh cái <strong>C31 (ROVPTOV1 — 0.1 Un)</strong></span>
                     </label>
                 `;
             } else {
-                // f371 hoặc f373
                 const is371 = tKey === 'f371';
                 const tag = is371 ? '371' : '373';
                 const wtgList = is371 ? 'WT01, WT03, WT05' : 'WT07, WT09, WT11';
@@ -5915,18 +5944,18 @@
                     <span class="text-[11px] font-bold text-[#62A7EA]">Sự cố mẫu XT ${tag}:</span>
                     <button type="button" onclick="applyTargetPreset('${tKey}_normal')" class="px-2.5 py-1 rounded bg-[#0c1b48] border border-emerald-500/50 text-[11px] text-emerald-300 font-bold">Bình thường</button>
                     <button type="button" onclick="applyTargetPreset('${tKey}_50_1')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Quá dòng 50/51-1</button>
-                    <button type="button" onclick="applyTargetPreset('${tKey}_51_2')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Quá dòng IEC NI</button>
-                    <button type="button" onclick="applyTargetPreset('${tKey}_67ns')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-[#F2EA1E] hover:text-[#0C1B48] border border-[#F2EA1E]/60 text-[11px] text-[#F2EA1E] font-bold">Chạm đất 67Ns</button>
+                    <button type="button" onclick="applyTargetPreset('${tKey}_51_2')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-amber-600 border border-amber-500/60 text-[11px] text-amber-200 font-bold">Quá dòng IEC SI</button>
+                    <button type="button" onclick="applyTargetPreset('${tKey}_67ns')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-[#F2EA1E] hover:text-[#0C1B48] border border-[#F2EA1E]/60 text-[11px] text-[#F2EA1E] font-bold">Chạm đất 67Ns (30/1A)</button>
                     <button type="button" onclick="applyTargetPreset('${tKey}_59_2')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Quá áp 59-2</button>
                     <button type="button" onclick="applyTargetPreset('${tKey}_81o')" class="px-2.5 py-1 rounded bg-[#0c1b48] hover:bg-rose-700 border border-rose-500/60 text-[11px] text-rose-300 font-bold">Quá tần số 81O</button>
                 `;
                 slidersBox.innerHTML = `
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
-                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng XT ${tag} (A sơ cấp):</span><span id="lbl-xt-i" class="font-mono font-bold text-[#F2EA1E]">161 A</span></div>
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng XT ${tag} (TI 500/1A):</span><span id="lbl-xt-i" class="font-mono font-bold text-[#F2EA1E]">161 A</span></div>
                         <input type="range" id="sim-xt-i" min="0" max="1600" step="10" value="161" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
-                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng 67Ns (A sơ cấp):</span><span id="lbl-xt-i0" class="font-mono font-bold text-[#F2EA1E]">0.0 A</span></div>
+                        <div class="flex justify-between"><span class="text-[#62A7EA]">Dòng 67Ns (TI xuyến 30/1A):</span><span id="lbl-xt-i0" class="font-mono font-bold text-[#F2EA1E]">0.0 A</span></div>
                         <input type="range" id="sim-xt-i0" min="0" max="15" step="0.2" value="0" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                     <div class="bg-[#08122e] p-3 rounded-lg border border-[#62A7EA]/30 space-y-1">
@@ -5938,7 +5967,7 @@
                         <input type="range" id="sim-xt-f" min="44.5" max="53.4" step="0.1" value="50.0" oninput="runActiveFaultSim()" class="w-full accent-[#F2EA1E]">
                     </div>
                 `;
-                togglesBox.innerHTML = `<div class="text-[11px] text-slate-300">Xuất tuyến <strong>${tag}</strong> (${wtgList}) — Cắt <strong>MC ${tag}</strong>.</div>`;
+                togglesBox.innerHTML = `<div class="text-[11px] text-slate-300">Xuất tuyến <strong>${tag}</strong> (${wtgList}) — Cắt <strong>MC ${tag}</strong> (TI xuyến 30/1A).</div>`;
             }
         }
 
@@ -5947,12 +5976,15 @@
             else if (p === 'l171_87l') { document.getElementById('sim-171-idiff').value = 0.65; }
             else if (p === 'l171_21z1') { document.getElementById('sim-171-x').value = 0.15; }
             else if (p === 'l171_67n79') { document.getElementById('sim-171-i0').value = 480; }
-            else if (p === 't1_normal') { document.getElementById('sim-t1-ihv').value = 120; document.getElementById('sim-t1-idiff').value = 0.05; document.getElementById('sim-t1-ilv').value = 300; document.getElementById('sim-t1-u35').value = 34.8; document.getElementById('sim-t1-ref-fault').checked = false; }
+            else if (p === 't1_normal') { document.getElementById('sim-t1-ihv').value = 120; document.getElementById('sim-t1-i0hv').value = 0; document.getElementById('sim-t1-idiff').value = 0.05; document.getElementById('sim-t1-ilv').value = 300; document.getElementById('sim-t1-u35').value = 34.8; document.getElementById('sim-t1-ref-fault').checked = false; }
             else if (p === 't1_87t') { document.getElementById('sim-t1-idiff').value = 0.55; }
             else if (p === 't1_87ref') { document.getElementById('sim-t1-ref-fault').checked = true; }
+            else if (p === 't1_67n') { document.getElementById('sim-t1-i0hv').value = 450; document.getElementById('sim-t1-dir-in').checked = true; }
             else if (p === 't1_oc35') { document.getElementById('sim-t1-ilv').value = 1750; }
             else if (p === 't1_ov35') { document.getElementById('sim-t1-u35').value = 44.2; }
-            else if (p === 'c11_normal') { document.getElementById('sim-c11-u').value = 116.5; }
+            else if (p === 'c11_normal') { document.getElementById('sim-c11-u').value = 116.5; document.getElementById('sim-c11-87b').checked = false; document.getElementById('sim-c11-50bf').checked = false; }
+            else if (p === 'c11_87b') { document.getElementById('sim-c11-87b').checked = true; document.getElementById('sim-c11-50bf').checked = false; }
+            else if (p === 'c11_50bf') { document.getElementById('sim-c11-87b').checked = true; document.getElementById('sim-c11-50bf').checked = true; }
             else if (p === 'c11_uv') { document.getElementById('sim-c11-u').value = 75.0; }
             else if (p === 'c11_ov') { document.getElementById('sim-c11-u').value = 140.0; }
             else if (p === 'c31_normal') { document.getElementById('sim-c31-u').value = 34.8; document.getElementById('sim-c31-gnd').checked = false; }
@@ -5962,7 +5994,7 @@
             else if (p.endsWith('_normal')) { document.getElementById('sim-xt-i').value = 161; document.getElementById('sim-xt-i0').value = 0; document.getElementById('sim-xt-u').value = 34.8; document.getElementById('sim-xt-f').value = 50.0; }
             else if (p.endsWith('_50_1')) { document.getElementById('sim-xt-i').value = 1150; }
             else if (p.endsWith('_51_2')) { document.getElementById('sim-xt-i').value = 780; }
-            else if (p.endsWith('_67ns')) { document.getElementById('sim-xt-i0').value = 6.5; }
+            else if (p.endsWith('_67ns')) { document.getElementById('sim-xt-i0').value = 4.2; }
             else if (p.endsWith('_59_2')) { document.getElementById('sim-xt-u').value = 44.2; }
             else if (p.endsWith('_81o')) { document.getElementById('sim-xt-f').value = 52.2; }
             runActiveFaultSim();
@@ -5974,7 +6006,7 @@
             if (!grid) return;
             const s = relayCfg;
             const tKey = currentSimTarget;
-            if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-wrench mr-2"></i>Chỉnh định rơ-le — ${document.getElementById('fsim-target-select')?.selectedOptions[0]?.text || ''}`;
+            if (titleEl) titleEl.innerHTML = `<i class="fa-solid fa-wrench mr-2"></i>Chỉnh định rơ-le (Phụ lục 1) — ${document.getElementById('fsim-target-select')?.selectedOptions[0]?.text || ''}`;
 
             let groups = [];
             if (tKey === 'line171') {
@@ -5985,23 +6017,24 @@
                 ];
             } else if (tKey === 't1_t2') {
                 groups = [
-                    { title: "7UT86 — 87T & 64REF", fields: [["87T Idiff> (I/IrObj)", "idiff_87t", s.idiff_87t, 0.01], ["64REF Threshold", "ref_thresh", s.ref_thresh, 0.01]], checks: [["87REF cắt MC 131 & 331", "ref_mode_trip", s.ref_mode_trip]] },
-                    { title: "7SJ82 (110kV) & REF615 (35kV)", fields: [["51-1 110kV (A)", "t1_hv_51_1", s.t1_hv_51_1, 0.05], ["51-2 110kV (A)", "t1_hv_51_2", s.t1_hv_51_2, 0.05], ["51-1 35kV (xIr)", "t1_lv_35_51_1", s.t1_lv_35_51_1, 0.05], ["59-2 35kV (xUn)", "t1_lv_35_59_2", s.t1_lv_35_59_2, 0.05]] }
+                    { title: "7UT86 — Bảo vệ chính MBA T1", fields: [["87T I-DIFF (I/IrObj)", "idiff_87t", s.idiff_87t, 0.01], ["87N-REF (I/IrObj)", "ref_thresh", s.ref_thresh, 0.01], ["51-T1 (A)", "t1_hv_51_1", s.t1_hv_51_1, 0.05], ["49 Quá tải (A)", "t1_hv_49_warn", s.t1_hv_49_warn, 0.01]], checks: [["87N-REF cắt MC 131 & 331 (Phụ lục 1)", "ref_mode_trip", s.ref_mode_trip]] },
+                    { title: "7SJ82 — Dự phòng 110kV MBA T1", fields: [["51-T2 (A)", "t1_hv_51_2", s.t1_hv_51_2, 0.05], ["67 Def-T1 (A)", "t1_hv_67_def", s.t1_hv_67_def, 0.05], ["67N Def-T1 (A)", "t1_hv_67n_def", s.t1_hv_67n_def, 0.05], ["59 Def-T2 Ph-Ph (V)", "t1_hv_59_2", s.t1_hv_59_2, 0.5]] },
+                    { title: "REF615 — Ngăn lộ tổng 331 (35kV)", fields: [["51 PHIPTOC1 (xIn)", "t1_lv_35_51_1", s.t1_lv_35_51_1, 0.05], ["51 DPHLPDOC1 (xIn)", "t1_lv_35_51_2_in", s.t1_lv_35_51_2_in, 0.05], ["59 PHPTOV1 (xUn)", "t1_lv_35_59_1", s.t1_lv_35_59_1, 0.05], ["59 PHPTOV2 (xUn)", "t1_lv_35_59_2", s.t1_lv_35_59_2, 0.05]] }
                 ];
             } else if (tKey === 'c11') {
                 groups = [
-                    { title: "Thanh cái C11 (110kV)", fields: [["27-1 (xUn)", "c11_27_1", s.c11_27_1, 0.05], ["27-2 (xUn)", "c11_27_2", s.c11_27_2, 0.05], ["59-1 (xUn)", "c11_59_1", s.c11_59_1, 0.05], ["59-2 (xUn)", "c11_59_2", s.c11_59_2, 0.05]] }
+                    { title: "7SS85 — Thanh cái C11 (110kV)", fields: [["27-1 (xUn)", "c11_27_1", s.c11_27_1, 0.05], ["27-2 (xUn)", "c11_27_2", s.c11_27_2, 0.05], ["59-1 (xUn)", "c11_59_1", s.c11_59_1, 0.05], ["59-2 (xUn)", "c11_59_2", s.c11_59_2, 0.05]], checks: [["87B kích hoạt 50BF cắt MC 331", "c11_87b_trip_50bf", s.c11_87b_trip_50bf]] }
                 ];
             } else if (tKey === 'c31') {
                 groups = [
-                    { title: "REU615 — Thanh cái C31 (35kV)", fields: [["59-1 Quá áp (xUn)", "c31_59_1", s.c31_59_1, 0.05], ["27-1 Thấp áp (xUn)", "c31_27_1", s.c31_27_1, 0.05], ["ROVPTOV1 (xUn)", "c31_59n_rov", s.c31_59n_rov, 0.01], ["ROVPTOV1 Trễ (s)", "c31_59n_delay", s.c31_59n_delay, 0.5]] }
+                    { title: "REU615 — Thanh cái C31 (35kV)", fields: [["59 PHPTOV1 (xUn)", "c31_59_1", s.c31_59_1, 0.05], ["27 PHPTUV1 (xUn)", "c31_27_1", s.c31_27_1, 0.05], ["59N ROVPTOV1 (xUn)", "c31_59n_rov", s.c31_59n_rov, 0.01], ["59N Trễ (s)", "c31_59n_delay", s.c31_59n_delay, 0.5]] }
                 ];
             } else {
                 const pfx = tKey === 'f371' ? 'f371' : 'f373';
                 groups = [
-                    { title: `REF615 (${tKey.toUpperCase()}) — 50/51 & 67Ns`, fields: [["50-1 (xIn)", `${pfx}_50_1`, s[`${pfx}_50_1`], 0.1], ["50-1 Trễ (s)", `${pfx}_50_1_delay`, s[`${pfx}_50_1_delay`], 0.05], ["51-2 IEC NI (xIn)", `${pfx}_51_2_in`, s[`${pfx}_51_2_in`], 0.05], ["67Ns (xIn)", `${pfx}_67ns_in`, s[`${pfx}_67ns_in`], 0.01]] },
-                    { title: `REF615 (${tKey.toUpperCase()}) — 27 / 59`, fields: [["59-1 (xUn)", `${pfx}_59_1`, s[`${pfx}_59_1`], 0.05], ["59-2 (xUn)", `${pfx}_59_2`, s[`${pfx}_59_2`], 0.05], ["27-2 (xUn)", `${pfx}_27_2`, s[`${pfx}_27_2`], 0.05], ["27-3 (xUn)", `${pfx}_27_3`, s[`${pfx}_27_3`], 0.05]] },
-                    { title: `REF615 (${tKey.toUpperCase()}) — 81O / 81U`, fields: [["81O Freq> (Hz)", `${pfx}_81_f_hi`, s[`${pfx}_81_f_hi`], 0.1], ["81O Trễ (s)", `${pfx}_81_f_hi_delay`, s[`${pfx}_81_f_hi_delay`], 0.05], ["81U Freq< (Hz)", `${pfx}_81_f_lo`, s[`${pfx}_81_f_lo`], 0.1]] }
+                    { title: `REF615 (${tKey.toUpperCase()}) — 50/51 & 67Ns`, fields: [["50/51 DPHLPDOC1 (xIn)", `${pfx}_50_1`, s[`${pfx}_50_1`], 0.1], ["50/51 Trễ (s)", `${pfx}_50_1_delay`, s[`${pfx}_50_1_delay`], 0.05], ["50/51 DPHLPDOC2 (xIn)", `${pfx}_51_2_in`, s[`${pfx}_51_2_in`], 0.05], ["67Ns DEFLPDEF1 (xIn)", `${pfx}_67ns_in`, s[`${pfx}_67ns_in`], 0.01]] },
+                    { title: `REF615 (${tKey.toUpperCase()}) — 27 / 59`, fields: [["59 PHPTOV1 (xUn)", `${pfx}_59_1`, s[`${pfx}_59_1`], 0.05], ["59 PHPTOV2 (xUn)", `${pfx}_59_2`, s[`${pfx}_59_2`], 0.05], ["27 PHPTUV2 (xUn)", `${pfx}_27_2`, s[`${pfx}_27_2`], 0.05], ["27 PHPTUV3 (xUn)", `${pfx}_27_3`, s[`${pfx}_27_3`], 0.05]] },
+                    { title: `REF615 (${tKey.toUpperCase()}) — 81O / 81U`, fields: [["81U FRPFRQ1 (Hz)", `${pfx}_81_f_lo`, s[`${pfx}_81_f_lo`], 0.1], ["81O FRPFRQ2 (Hz)", `${pfx}_81_f_hi1`, s[`${pfx}_81_f_hi1`], 0.1], ["81O FRPFRQ3 (Hz)", `${pfx}_81_f_hi`, s[`${pfx}_81_f_hi`], 0.1], ["81O FRPFRQ3 Trễ (s)", `${pfx}_81_f_hi_delay`, s[`${pfx}_81_f_hi_delay`], 0.05]] }
                 ];
             }
 
@@ -6024,7 +6057,8 @@
             `).join('');
         }
 
-        function saveAndApplyRelaySettings() { if (!isAdminRole()) { alert('Tài khoản hiện tại bị giới hạn quyền: chỉ Quản trị viên mới được lưu chỉnh định rơ-le.'); return; }
+        function saveAndApplyRelaySettings() {
+            if (!isAdminRole()) { alert('Tài khoản hiện tại bị giới hạn quyền: chỉ Quản trị viên mới được lưu chỉnh định rơ-le.'); return; }
             Object.keys(DEFAULT_RELAY_SETTINGS).forEach(key => {
                 const el = document.getElementById('cfg-' + key);
                 if (!el) return;
@@ -6092,7 +6126,7 @@
                 rows.push({ relay: "7SL82", fn: "21 Vùng 1/2/4", set: `X1≤${s.x1_21}, X2≤${s.x2_21}, X4≤${s.x4_21}Ω`, delay: `${s.t1_21}s/${s.t2_21}s/${s.t4_21}s`, act: "Cắt MC 171", active: t21z1 || t21z2 || t21z4, type: "trip" });
                 rows.push({ relay: "7SL82/7SJ82", fn: "67 Quá dòng pha", set: `Ip=${s.ip_67}A, I>=${s.i_hi_67}A`, delay: t67hi ? `${s.t_hi_67}s` : (inv67 ? `${inv67}s` : "IEC VI"), act: "Cắt MC 171", active: t67hi || inv67 !== null, type: "trip" });
                 rows.push({ relay: "7SL82/7SJ82", fn: "67N Chạm đất", set: `3I0p=${s.i0p_67n}A, 3I0>=${s.i0_hi_67n}A`, delay: t67nhi ? `${s.t0_hi_67n}s` : (inv67n ? `${inv67n}s` : "IEC VI"), act: "Cắt MC 171 + 79", active: t67nhi || inv67n !== null, type: "trip" });
-                rows.push({ relay: "7SJ82", fn: "27 Thấp áp", set: `≤ ${s.u_low_27} V`, delay: `${s.t_low_27} s`, act: "Báo hiệu", active: w27, type: "alarm" });
+                rows.push({ relay: "7SJ82", fn: "27 Thấp áp", set: `≤ ${s.u_low_27} V`, delay: `${s.t_low_27} s`, act: "Cảnh báo", active: w27, type: "alarm" });
                 rows.push({ relay: "7SJ82", fn: "59 Quá áp", set: `U>≥${s.u_ov1_59}V / U>>≥${s.u_ov2_59}V`, delay: `${s.t_ov1_59}s / ${s.t_ov2_59}s`, act: "Cắt MC 171", active: t59ov1 || t59ov2, type: "trip" });
 
                 if (t87l) { trips.push({ name: "87L", t: s.delay_87l }); trippedMcs.add("MC 171"); }
@@ -6102,7 +6136,7 @@
                 if (t67hi) { trips.push({ name: "67 I>", t: s.t_hi_67 }); trippedMcs.add("MC 171"); } else if (inv67 !== null) { trips.push({ name: "67 Ip", t: inv67 }); trippedMcs.add("MC 171"); }
                 if (t67nhi) { trips.push({ name: "67N 3I0>", t: s.t0_hi_67n }); trippedMcs.add("MC 171"); } else if (inv67n !== null) { trips.push({ name: "67N 3I0p", t: inv67n }); trippedMcs.add("MC 171"); }
                 if (t59ov2) { trips.push({ name: "59 U>>", t: s.t_ov2_59 }); trippedMcs.add("MC 171"); } else if (t59ov1) { trips.push({ name: "59 U>", t: s.t_ov1_59 }); trippedMcs.add("MC 171"); }
-                if (w27) warns.push("27 Thấp áp ĐZ 171 → Báo hiệu.");
+                if (w27) warns.push("27 Thấp áp ĐZ 171 → Cảnh báo.");
 
                 simTitle = "Đường dây 110kV 171";
                 simSub = "Rơ-le 7SL82 & 7SJ82 — Máy cắt MC 171";
@@ -6112,49 +6146,73 @@
 
             } else if (tKey === 't1_t2') {
                 const ihv = parseFloat(document.getElementById('sim-t1-ihv')?.value || 120);
+                const i0hv = parseFloat(document.getElementById('sim-t1-i0hv')?.value || 0);
                 const idiff = parseFloat(document.getElementById('sim-t1-idiff')?.value || 0.05);
                 const ilv = parseFloat(document.getElementById('sim-t1-ilv')?.value || 300);
                 const u35 = parseFloat(document.getElementById('sim-t1-u35')?.value || 34.8);
                 const refFault = !!document.getElementById('sim-t1-ref-fault')?.checked;
-                const isEn = !!document.getElementById('sim-t1-energize')?.checked;
+                const dirIn = !!document.getElementById('sim-t1-dir-in')?.checked;
 
                 if (document.getElementById('lbl-t1-ihv')) document.getElementById('lbl-t1-ihv').innerText = `${ihv} A`;
+                if (document.getElementById('lbl-t1-i0hv')) document.getElementById('lbl-t1-i0hv').innerText = `${i0hv} A`;
                 if (document.getElementById('lbl-t1-idiff')) document.getElementById('lbl-t1-idiff').innerText = `${idiff.toFixed(2)}`;
                 if (document.getElementById('lbl-t1-ilv')) document.getElementById('lbl-t1-ilv').innerText = `${ilv} A`;
                 if (document.getElementById('lbl-t1-u35')) document.getElementById('lbl-t1-u35').innerText = `${u35.toFixed(1)} kV`;
 
                 const t87t = idiff >= s.idiff_87t;
-                rows.push({ relay: "7UT86", fn: "87T So lệch MBA", set: `≥ ${s.idiff_87t} I/IrObj`, delay: "0.00 s", act: "Cắt MC 131 & 331", active: t87t, type: "trip" });
-                if (t87t) { trips.push({ name: "87T So lệch", t: 0.00 }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                rows.push({ relay: "7UT86", fn: "87T (I-DIFF)", set: `≥ ${s.idiff_87t} I/IrObj`, delay: `${s.idiff_87t_delay} s`, act: "Cắt MC 131, 331", active: t87t, type: "trip" });
+                if (t87t) { trips.push({ name: "87T I-DIFF", t: s.idiff_87t_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
 
                 const refTrip = refFault && s.ref_mode_trip;
                 const refAlarm = refFault && !s.ref_mode_trip;
-                rows.push({ relay: "7UT86", fn: "64REF Chạm đất hạn chế", set: `≥ ${s.ref_thresh} I/IrObj`, delay: "0.00 s", act: s.ref_mode_trip ? "Cắt MC 131 & 331" : "Báo hiệu (CV 3992)", active: refFault, type: refTrip ? "trip" : "alarm" });
-                if (refTrip) { trips.push({ name: "64REF", t: 0.00 }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
-                if (refAlarm) warns.push("64REF báo hiệu (không cắt MC theo CV 3992 Mục 2).");
+                rows.push({ relay: "7UT86", fn: "87N - REF (110kV)", set: `≥ ${s.ref_thresh} I/IrObj`, delay: `${s.ref_delay} s`, act: s.ref_mode_trip ? "Cắt MC 131, 331" : "Cảnh báo", active: refFault, type: refTrip ? "trip" : "alarm" });
+                if (refTrip) { trips.push({ name: "87N-REF", t: s.ref_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (refAlarm) warns.push("87N-REF Cảnh báo chạm đất hạn chế.");
 
                 const iHvSec = ihv / 400;
+                const i0HvSec = i0hv / 400;
                 const t51_1 = iHvSec >= s.t1_hv_51_1;
-                const t51_2 = !t51_1 && (iHvSec >= (isEn ? 1.00 : s.t1_hv_51_2));
+                const t51_2 = !t51_1 && (iHvSec >= s.t1_hv_51_2);
                 const w49 = !t51_1 && !t51_2 && (iHvSec >= s.t1_hv_49_warn);
-                rows.push({ relay: "7SJ82", fn: "51-1 Quá dòng 110kV", set: `≥ ${s.t1_hv_51_1} A`, delay: `${s.t1_hv_51_1_delay} s`, act: "Cắt MC 131 & 331", active: t51_1, type: "trip" });
-                rows.push({ relay: "7SJ82", fn: "51-2 Quá dòng 110kV", set: `≥ ${isEn ? 1.00 : s.t1_hv_51_2} A`, delay: `${isEn ? 0.50 : s.t1_hv_51_2_delay} s`, act: "Cắt MC 131 & 331", active: t51_2, type: "trip" });
-                rows.push({ relay: "7SJ82", fn: "49 Quá tải MBA", set: `≥ ${s.t1_hv_49_warn} A`, delay: `${s.t1_hv_49_delay} s`, act: "Cảnh báo quá tải", active: w49, type: "alarm" });
-                if (t51_1) { trips.push({ name: "51-1 110kV", t: s.t1_hv_51_1_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
-                if (t51_2) { trips.push({ name: "51-2 110kV", t: isEn ? 0.50 : s.t1_hv_51_2_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
-                if (w49) warns.push("49 Cảnh báo quá tải MBA.");
+                const t67_def = dirIn && (iHvSec >= s.t1_hv_67_def);
+                const inv67 = (dirIn && !t67_def) ? calcIecNormalInvTime(iHvSec / s.t1_hv_67_inv, s.t1_hv_67_td) : null;
+                const t51n_1 = i0HvSec >= s.t1_hv_51n_1;
+                const t67n_def = dirIn && (i0HvSec >= s.t1_hv_67n_def);
+                const inv67n = (dirIn && !t67n_def) ? calcIecNormalInvTime(i0HvSec / s.t1_hv_67n_inv, s.t1_hv_67n_td) : null;
+
+                rows.push({ relay: "7UT86 / 7SJ82", fn: "51 Definite-T1 / T2", set: `${s.t1_hv_51_1}A / ${s.t1_hv_51_2}A`, delay: `${s.t1_hv_51_1_delay}s / ${s.t1_hv_51_2_delay}s`, act: "Cắt MC 131, 331", active: t51_1 || t51_2, type: "trip" });
+                rows.push({ relay: "7SJ82", fn: "67 Hướng vào MBA", set: `NI ${s.t1_hv_67_inv}A / Def ${s.t1_hv_67_def}A`, delay: t67_def ? `${s.t1_hv_67_def_delay}s` : (inv67 ? `${inv67}s` : `TD=${s.t1_hv_67_td}`), act: "Cắt MC 131, 331", active: t67_def || inv67 !== null, type: "trip" });
+                rows.push({ relay: "7SJ82", fn: "67N Hướng vào MBA", set: `NI ${s.t1_hv_67n_inv}A / Def ${s.t1_hv_67n_def}A`, delay: t67n_def ? `${s.t1_hv_67n_def_delay}s` : (inv67n ? `${inv67n}s` : `TD=${s.t1_hv_67n_td}`), act: "Cắt MC 131, 331", active: t67n_def || inv67n !== null || t51n_1, type: "trip" });
+                rows.push({ relay: "7UT86", fn: "49 Quá tải (Def-T3)", set: `≥ ${s.t1_hv_49_warn} A`, delay: `${s.t1_hv_49_delay} s`, act: "Cảnh báo quá tải", active: w49, type: "alarm" });
+
+                if (t51_1) { trips.push({ name: "51-T1 110kV", t: s.t1_hv_51_1_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (t51_2) { trips.push({ name: "51-T2 110kV", t: s.t1_hv_51_2_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (t67_def) { trips.push({ name: "67 Def-T1", t: s.t1_hv_67_def_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                else if (inv67 !== null) { trips.push({ name: "67 Inv-T1", t: inv67 }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (t51n_1) { trips.push({ name: "51N-T1", t: s.t1_hv_51n_1_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (t67n_def) { trips.push({ name: "67N Def-T1", t: s.t1_hv_67n_def_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                else if (inv67n !== null) { trips.push({ name: "67N Inv-T1", t: inv67n }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (w49) warns.push("49 Cảnh báo quá tải MBA T1.");
 
                 const tLv51_1 = (ilv / 1600) >= s.t1_lv_35_51_1;
                 const invLv = !tLv51_1 ? calcIecNormalInvTime((ilv / 1200) / s.t1_lv_35_51_2_in, s.t1_lv_35_51_2_td) : null;
-                const tOv35 = (u35 / 35.0) >= s.t1_lv_35_59_2;
-                rows.push({ relay: "REF615", fn: "51-1 / 51-2 Phía 35kV", set: `${s.t1_lv_35_51_1}Ir / ${s.t1_lv_35_51_2_in}In`, delay: tLv51_1 ? `${s.t1_lv_35_51_1_delay}s` : (invLv ? `${invLv}s` : "IEC NI"), act: "Cắt MC 331", active: tLv51_1 || invLv !== null, type: "trip" });
-                rows.push({ relay: "REF615", fn: "59-2 Quá áp 35kV", set: `≥ ${s.t1_lv_35_59_2} Un`, delay: `${s.t1_lv_35_59_2_delay} s`, act: "Cắt MC 331", active: tOv35, type: "trip" });
-                if (tLv51_1) { trips.push({ name: "51-1 35kV", t: s.t1_lv_35_51_1_delay }); trippedMcs.add("MC 331"); }
-                if (invLv !== null) { trips.push({ name: "51-2 35kV", t: invLv }); trippedMcs.add("MC 331"); }
-                if (tOv35) { trips.push({ name: "59-2 35kV", t: s.t1_lv_35_59_2_delay }); trippedMcs.add("MC 331"); }
+                const u35Pu = u35 / 35.0;
+                const wOv35_1 = u35Pu >= s.t1_lv_35_59_1 && u35Pu < s.t1_lv_35_59_2;
+                const tOv35_2 = u35Pu >= s.t1_lv_35_59_2;
+                const wUv35_1 = u35Pu <= s.t1_lv_35_27_1;
 
-                simTitle = "Máy biến áp T1 / T2 (115 / 35 kV)";
-                simSub = "7UT86 / 7SJ82 / REF615 — Cắt MC 131 & MC 331";
+                rows.push({ relay: "REF615 (331)", fn: "51 PHIPTOC1 / DPHLPDOC1", set: `${s.t1_lv_35_51_1}In / ${s.t1_lv_35_51_2_in}In`, delay: tLv51_1 ? `${s.t1_lv_35_51_1_delay}s` : (invLv ? `${invLv}s` : `TD=${s.t1_lv_35_51_2_td}`), act: tLv51_1 ? "Cắt MC 131, 331" : "Cắt MC 331", active: tLv51_1 || invLv !== null, type: "trip" });
+                rows.push({ relay: "REF615 (331)", fn: "59 PHPTOV1 / PHPTOV2", set: `${s.t1_lv_35_59_1}Un / ${s.t1_lv_35_59_2}Un`, delay: `${s.t1_lv_35_59_2_delay} s`, act: "Cảnh báo / Cắt MC 331", active: wOv35_1 || tOv35_2, type: tOv35_2 ? "trip" : "alarm" });
+                rows.push({ relay: "REF615 (331)", fn: "27 PHPTUV1", set: `≤ ${s.t1_lv_35_27_1} Un`, delay: `${s.t1_lv_35_27_1_delay} s`, act: "Cảnh báo áp thấp", active: wUv35_1, type: "alarm" });
+
+                if (tLv51_1) { trips.push({ name: "51 PHIPTOC1 (331)", t: s.t1_lv_35_51_1_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 331"); }
+                if (invLv !== null) { trips.push({ name: "51 DPHLPDOC1 (331)", t: invLv }); trippedMcs.add("MC 331"); }
+                if (tOv35_2) { trips.push({ name: "59 PHPTOV2 (331)", t: s.t1_lv_35_59_2_delay }); trippedMcs.add("MC 331"); }
+                if (wOv35_1) warns.push("59 PHPTOV1 Cảnh báo quá áp phía 35kV lộ 331.");
+                if (wUv35_1) warns.push("27 PHPTUV1 Cảnh báo áp thấp phía 35kV lộ 331.");
+
+                simTitle = "Máy biến áp T1 (115 / 35 kV)";
+                simSub = "7UT86 / 7SJ82 / REF615 (Lộ 331) — Phụ lục 1";
                 extraInfo = `110kV=${ihv}A | 87T=${idiff.toFixed(2)} | 35kV=${u35.toFixed(1)}kV`;
                 HMI_STATE.cb131 = !trippedMcs.has("MC 131");
                 HMI_STATE.cb331 = !trippedMcs.has("MC 331");
@@ -6162,6 +6220,8 @@
 
             } else if (tKey === 'c11') {
                 const u110 = parseFloat(document.getElementById('sim-c11-u')?.value || 116.5);
+                const trip87b = !!document.getElementById('sim-c11-87b')?.checked;
+                const trip50bf = !!document.getElementById('sim-c11-50bf')?.checked;
                 if (document.getElementById('lbl-c11-u')) document.getElementById('lbl-c11-u').innerText = `${u110.toFixed(1)} kV`;
                 const uPu = u110 / 115.0;
                 const t27_2 = uPu <= s.c11_27_2;
@@ -6169,19 +6229,25 @@
                 const t59_2 = uPu >= s.c11_59_2;
                 const w59_1 = !t59_2 && (uPu >= s.c11_59_1);
 
-                rows.push({ relay: "Busbar C11", fn: "27-1 Thấp áp C11", set: `≤ ${s.c11_27_1} Un`, delay: `${s.c11_27_1_delay} s`, act: "Cảnh báo thấp áp C11", active: w27_1, type: "alarm" });
-                rows.push({ relay: "Busbar C11", fn: "27-2 Sụt áp sâu C11", set: `≤ ${s.c11_27_2} Un`, delay: `${s.c11_27_2_delay} s`, act: "Cắt MC 131 & 171", active: t27_2, type: "trip" });
-                rows.push({ relay: "Busbar C11", fn: "59-1 Quá áp C11", set: `≥ ${s.c11_59_1} Un`, delay: `${s.c11_59_1_delay} s`, act: "Cảnh báo quá áp C11", active: w59_1, type: "alarm" });
-                rows.push({ relay: "Busbar C11", fn: "59-2 Quá áp cao C11", set: `≥ ${s.c11_59_2} Un`, delay: `${s.c11_59_2_delay} s`, act: "Cắt MC 131 & 171", active: t59_2, type: "trip" });
+                rows.push({ relay: "7SS85 (C11)", fn: "87B So lệch thanh cái C11", set: "Ngưỡng 87B", delay: "0.00 s", act: "Cắt MC 131, MC 171", active: trip87b, type: "trip" });
+                rows.push({ relay: "7SS85 (C11)", fn: "50BF Liên động dự phòng", set: "Khởi động từ 87B", delay: "0.20 s", act: "Liên động cắt MC 331", active: trip50bf, type: "trip" });
+                rows.push({ relay: "Busbar C11", fn: "27-1 / 27-2 Thấp áp C11", set: `≤ ${s.c11_27_1} / ${s.c11_27_2} Un`, delay: `${s.c11_27_2_delay} s`, act: "Cảnh báo / Cắt MC 131, 171", active: w27_1 || t27_2, type: t27_2 ? "trip" : "alarm" });
+                rows.push({ relay: "Busbar C11", fn: "59-1 / 59-2 Quá áp C11", set: `≥ ${s.c11_59_1} / ${s.c11_59_2} Un`, delay: `${s.c11_59_2_delay} s`, act: "Cảnh báo / Cắt MC 131, 171", active: w59_1 || t59_2, type: t59_2 ? "trip" : "alarm" });
 
+                if (trip87b) { trips.push({ name: "87B Thanh cái C11", t: 0.00 }); trippedMcs.add("MC 131"); trippedMcs.add("MC 171"); }
+                if (trip50bf) { trips.push({ name: "50BF Cắt liên động", t: 0.20 }); trippedMcs.add("MC 131"); trippedMcs.add("MC 171"); trippedMcs.add("MC 331"); }
                 if (w27_1) warns.push("27-1 Thấp áp thanh cái C11.");
                 if (w59_1) warns.push("59-1 Quá áp thanh cái C11.");
                 if (t27_2) { trips.push({ name: "27-2 C11", t: s.c11_27_2_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 171"); }
                 if (t59_2) { trips.push({ name: "59-2 C11", t: s.c11_59_2_delay }); trippedMcs.add("MC 131"); trippedMcs.add("MC 171"); }
 
-                simTitle = "Thanh cái C11 (110kV)";
-                simSub = "Giám sát điện áp thanh cái 110kV C11";
+                simTitle = "Thanh cái C11 (110kV — 7SS85)";
+                simSub = "Mạch số 02: Bảo vệ so lệch thanh cái 87B & 50BF";
                 extraInfo = `U_C11 = ${u110.toFixed(1)} kV (${(uPu*100).toFixed(1)}% Un)`;
+                HMI_STATE.cb131 = !trippedMcs.has("MC 131");
+                HMI_STATE.cb171 = !trippedMcs.has("MC 171");
+                if (trippedMcs.has("MC 331")) HMI_STATE.cb331 = false;
+                renderHmiMimicDiagram();
 
             } else if (tKey === 'c31') {
                 const u35 = parseFloat(document.getElementById('sim-c31-u')?.value || 34.8);
@@ -6191,20 +6257,19 @@
                 const w59_1 = uPu >= s.c31_59_1;
                 const w27_1 = uPu <= s.c31_27_1;
 
-                rows.push({ relay: "REU615 (C31)", fn: "59-1 Quá áp C31", set: `≥ ${s.c31_59_1} Un`, delay: `${s.c31_59_1_delay} s`, act: "Cảnh báo quá áp C31", active: w59_1, type: "alarm" });
-                rows.push({ relay: "REU615 (C31)", fn: "27-1 Thấp áp C31", set: `≤ ${s.c31_27_1} Un`, delay: `${s.c31_27_1_delay} s`, act: "Cảnh báo thấp áp C31", active: w27_1, type: "alarm" });
-                rows.push({ relay: "REU615 (C31)", fn: "ROVPTOV1 Chạm đất C31", set: `≥ ${s.c31_59n_rov} Un`, delay: `${s.c31_59n_delay} s`, act: "Cảnh báo chạm đất C31", active: gnd, type: "alarm" });
+                rows.push({ relay: "REU615 (C31)", fn: "59 PHPTOV1 Quá áp", set: `≥ ${s.c31_59_1} Un`, delay: `${s.c31_59_1_delay} s`, act: "Cảnh báo quá áp", active: w59_1, type: "alarm" });
+                rows.push({ relay: "REU615 (C31)", fn: "59N ROVPTOV1 Chạm đất", set: `≥ ${s.c31_59n_rov} Un`, delay: `${s.c31_59n_delay} s`, act: "Cảnh báo chạm đất", active: gnd, type: "alarm" });
+                rows.push({ relay: "REU615 (C31)", fn: "27 PHPTUV1 Thấp áp", set: `≤ ${s.c31_27_1} Un`, delay: `${s.c31_27_1_delay} s`, act: "Cảnh báo áp thấp", active: w27_1, type: "alarm" });
 
-                if (w59_1) warns.push("59-1 Quá áp thanh cái C31.");
-                if (w27_1) warns.push("27-1 Thấp áp thanh cái C31.");
-                if (gnd) warns.push("ROVPTOV1 Phát hiện chạm đất thanh cái C31.");
+                if (w59_1) warns.push("59 PHPTOV1 Cảnh báo quá áp thanh cái C31.");
+                if (w27_1) warns.push("27 PHPTUV1 Cảnh báo áp thấp thanh cái C31.");
+                if (gnd) warns.push("59N ROVPTOV1 Cảnh báo chạm đất thanh cái C31.");
 
-                simTitle = "Thanh cái C31 (35kV)";
-                simSub = "Rơ-le REU615 — Bảo vệ & cảnh báo thanh cái 35kV";
+                simTitle = "Thanh cái C31 (35kV — REU615)";
+                simSub = "Mạch số 05: Giám sát điện áp & chạm đất thanh cái C31";
                 extraInfo = `U_C31 = ${u35.toFixed(1)} kV | Chạm đất = ${gnd ? 'CÓ' : 'KHÔNG'}`;
 
             } else {
-                // f371 hoặc f373
                 const is371 = tKey === 'f371';
                 const pfx = is371 ? 'f371' : 'f373';
                 const tag = is371 ? '371' : '373';
@@ -6221,14 +6286,15 @@
 
                 const t50_1 = (iXt / 500) >= s[`${pfx}_50_1`];
                 const inv51_2 = !t50_1 ? calcIecNormalInvTime((iXt / 500) / s[`${pfx}_51_2_in`], s[`${pfx}_51_2_td`]) : null;
-                const t67ns = (i0Xt / 50) >= s[`${pfx}_67ns_in`];
+                // TI xuyến: 30/1A theo Phụ lục 1 Mạch số 06
+                const t67ns = (i0Xt / 30) >= s[`${pfx}_67ns_in`];
 
-                rows.push({ relay: `REF615 (${tag})`, fn: "DPHLPTOC1 Quá dòng", set: `≥ ${s[`${pfx}_50_1`]} In`, delay: `${s[`${pfx}_50_1_delay`]} s`, act: `Cắt ${mcName}`, active: t50_1, type: "trip" });
-                rows.push({ relay: `REF615 (${tag})`, fn: "DPHLPTOC2 IEC NI", set: `≥ ${s[`${pfx}_51_2_in`]} In`, delay: inv51_2 ? `${inv51_2} s` : "IEC NI", act: `Cắt ${mcName}`, active: inv51_2 !== null, type: "trip" });
-                rows.push({ relay: `REF615 (${tag})`, fn: "67Ns Chạm đất", set: `≥ ${s[`${pfx}_67ns_in`]} In`, delay: `${s[`${pfx}_67ns_delay`]} s`, act: `Cắt ${mcName}`, active: t67ns, type: "trip" });
+                rows.push({ relay: `REF615 (${tag})`, fn: "50/51 DPHLPDOC1", set: `≥ ${s[`${pfx}_50_1`]} In`, delay: `${s[`${pfx}_50_1_delay`]} s`, act: `Cắt ${mcName}`, active: t50_1, type: "trip" });
+                rows.push({ relay: `REF615 (${tag})`, fn: "50/51 DPHLPDOC2 (IEC SI)", set: `≥ ${s[`${pfx}_51_2_in`]} In`, delay: inv51_2 ? `${inv51_2} s` : `Tm=${s[`${pfx}_51_2_td`]}`, act: `Cắt ${mcName}`, active: inv51_2 !== null, type: "trip" });
+                rows.push({ relay: `REF615 (${tag})`, fn: "67Ns DEFLPDEF1 (TI 30/1A)", set: `≥ ${s[`${pfx}_67ns_in`]} In (3.0A)`, delay: `${s[`${pfx}_67ns_delay`]} s`, act: `Cắt ${mcName}`, active: t67ns, type: "trip" });
 
-                if (t50_1) { trips.push({ name: `50/51-1 ${mcName}`, t: s[`${pfx}_50_1_delay`] }); trippedMcs.add(mcName); }
-                if (inv51_2 !== null) { trips.push({ name: `50/51-2 ${mcName}`, t: inv51_2 }); trippedMcs.add(mcName); }
+                if (t50_1) { trips.push({ name: `DPHLPDOC1 ${mcName}`, t: s[`${pfx}_50_1_delay`] }); trippedMcs.add(mcName); }
+                if (inv51_2 !== null) { trips.push({ name: `DPHLPDOC2 ${mcName}`, t: inv51_2 }); trippedMcs.add(mcName); }
                 if (t67ns) { trips.push({ name: `67Ns ${mcName}`, t: s[`${pfx}_67ns_delay`] }); trippedMcs.add(mcName); }
 
                 const uPu = uXt / 35.0;
@@ -6238,23 +6304,25 @@
                 const t27_2 = uPu <= s[`${pfx}_27_2`] && uPu > s[`${pfx}_27_3`];
                 const t27_3 = uPu <= s[`${pfx}_27_3`];
 
-                rows.push({ relay: `REF615 (${tag})`, fn: "59-1 / 59-2 Quá áp", set: `${s[`${pfx}_59_1`]} / ${s[`${pfx}_59_2`]} Un`, delay: `${s[`${pfx}_59_2_delay`]} s`, act: `Cảnh báo / Cắt ${mcName}`, active: w59_1 || t59_2, type: t59_2 ? "trip" : "alarm" });
-                rows.push({ relay: `REF615 (${tag})`, fn: "27-1/27-2/27-3 Thấp áp", set: `≤${s[`${pfx}_27_1`]}/${s[`${pfx}_27_2`]}/${s[`${pfx}_27_3`]} Un`, delay: `${s[`${pfx}_27_3_delay`]} s`, act: `Cảnh báo / Cắt ${mcName}`, active: w27_1 || t27_2 || t27_3, type: (t27_2 || t27_3) ? "trip" : "alarm" });
+                rows.push({ relay: `REF615 (${tag})`, fn: "59 PHPTOV1 / PHPTOV2", set: `${s[`${pfx}_59_1`]} / ${s[`${pfx}_59_2`]} Un`, delay: `${s[`${pfx}_59_2_delay`]} s`, act: `Cảnh báo / Cắt ${mcName}`, active: w59_1 || t59_2, type: t59_2 ? "trip" : "alarm" });
+                rows.push({ relay: `REF615 (${tag})`, fn: "27 PHPTUV1 / UV2 / UV3", set: `${s[`${pfx}_27_1`]}/${s[`${pfx}_27_2`]}/${s[`${pfx}_27_3`]} Un`, delay: `${s[`${pfx}_27_3_delay`]} s`, act: `Cảnh báo / Cắt ${mcName}`, active: w27_1 || t27_2 || t27_3, type: (t27_2 || t27_3) ? "trip" : "alarm" });
 
-                if (w59_1) warns.push(`59-1 Quá áp XT ${tag}.`);
-                if (w27_1) warns.push(`27-1 Thấp áp XT ${tag}.`);
-                if (t59_2) { trips.push({ name: `59-2 ${mcName}`, t: s[`${pfx}_59_2_delay`] }); trippedMcs.add(mcName); }
-                if (t27_2) { trips.push({ name: `27-2 ${mcName}`, t: s[`${pfx}_27_2_delay`] }); trippedMcs.add(mcName); }
-                if (t27_3) { trips.push({ name: `27-3 ${mcName}`, t: s[`${pfx}_27_3_delay`] }); trippedMcs.add(mcName); }
+                if (w59_1) warns.push(`59 PHPTOV1 Cảnh báo cao áp XT ${tag}.`);
+                if (w27_1) warns.push(`27 PHPTUV1 Cảnh báo áp thấp XT ${tag}.`);
+                if (t59_2) { trips.push({ name: `59 PHPTOV2 ${mcName}`, t: s[`${pfx}_59_2_delay`] }); trippedMcs.add(mcName); }
+                if (t27_2) { trips.push({ name: `27 PHPTUV2 ${mcName}`, t: s[`${pfx}_27_2_delay`] }); trippedMcs.add(mcName); }
+                if (t27_3) { trips.push({ name: `27 PHPTUV3 ${mcName}`, t: s[`${pfx}_27_3_delay`] }); trippedMcs.add(mcName); }
 
-                const t81o = fXt >= s[`${pfx}_81_f_hi`];
                 const t81u = fXt <= s[`${pfx}_81_f_lo`];
-                rows.push({ relay: `REF615 (${tag})`, fn: "81O / 81U Tần số", set: `≥${s[`${pfx}_81_f_hi`]}Hz / ≤${s[`${pfx}_81_f_lo`]}Hz`, delay: `${s[`${pfx}_81_f_hi_delay`]} s`, act: `Cắt ${mcName}`, active: t81o || t81u, type: "trip" });
-                if (t81o) { trips.push({ name: `81O ${mcName}`, t: s[`${pfx}_81_f_hi_delay`] }); trippedMcs.add(mcName); }
-                if (t81u) { trips.push({ name: `81U ${mcName}`, t: s[`${pfx}_81_f_lo_delay`] }); trippedMcs.add(mcName); }
+                const t81o2 = fXt >= s[`${pfx}_81_f_hi`];
+                const t81o1 = !t81o2 && (fXt >= s[`${pfx}_81_f_hi1`]);
+                rows.push({ relay: `REF615 (${tag})`, fn: "81 FRPFRQ1 / FRQ2 / FRQ3", set: `≤${s[`${pfx}_81_f_lo`]}Hz | ≥${s[`${pfx}_81_f_hi1`]}/${s[`${pfx}_81_f_hi`]}Hz`, delay: t81o1 ? `${s[`${pfx}_81_f_hi1_delay`]}s` : `${s[`${pfx}_81_f_hi_delay`]}s`, act: `Cắt ${mcName}`, active: t81u || t81o1 || t81o2, type: "trip" });
+                if (t81u) { trips.push({ name: `81U FRPFRQ1 ${mcName}`, t: s[`${pfx}_81_f_lo_delay`] }); trippedMcs.add(mcName); }
+                if (t81o1) { trips.push({ name: `81O FRPFRQ2 ${mcName}`, t: s[`${pfx}_81_f_hi1_delay`] }); trippedMcs.add(mcName); }
+                if (t81o2) { trips.push({ name: `81O FRPFRQ3 ${mcName}`, t: s[`${pfx}_81_f_hi_delay`] }); trippedMcs.add(mcName); }
 
                 simTitle = `Xuất tuyến ${tag} (${is371 ? 'WT01, WT03, WT05' : 'WT07, WT09, WT11'})`;
-                simSub = `Rơ-le REF615 — Máy cắt ${mcName}`;
+                simSub = `Rơ-le REF615 — Máy cắt ${mcName} (Phụ lục 1)`;
                 extraInfo = `I=${iXt}A | 67Ns=${i0Xt.toFixed(1)}A | U=${uXt.toFixed(1)}kV | f=${fXt.toFixed(1)}Hz`;
                 if (is371) HMI_STATE.cb371 = !trippedMcs.has(mcName);
                 else HMI_STATE.cb373 = !trippedMcs.has(mcName);
